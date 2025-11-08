@@ -1,17 +1,7 @@
-import { auth } from '~/utils/auth'
+import { setResponseStatus, readBody, defineEventHandler } from 'h3'
 
 export default defineEventHandler(async (event) => {
     const prisma = event.context.prisma
-    
-    // Better Auth session check
-    const session = await auth.api.getSession({ 
-        headers: event.headers 
-    })
-    
-    if (!session) {
-        setResponseStatus(event, 401)
-        return { error: 'Unauthorized' }
-    }
     
     try {
         // Get request body

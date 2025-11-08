@@ -1,3 +1,6 @@
+import { setResponseStatus, getRouterParam, defineEventHandler } from 'h3'
+
+
 export default defineEventHandler(async (event) => {
     const prisma = event.context.prisma
     const id = getRouterParam(event, 'id')
